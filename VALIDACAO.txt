@@ -1,0 +1,35 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/b32982368d7a/FairBotHealth-5.0.1/tests/FairBotHealth.Tests/FairBotHealth.Tests.csproj (in 576 ms).
+  1 of 2 projects are up-to-date for restore.
+  SPT-FairBotHealth -> /workspace/scratch/b32982368d7a/FairBotHealth-5.0.1/src/FairBotHealth/bin/Release/net10.0/SPT-FairBotHealth.dll
+  FairBotHealth.Tests -> /workspace/scratch/b32982368d7a/FairBotHealth-5.0.1/tests/FairBotHealth.Tests/bin/Release/net10.0/FairBotHealth.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:15.48
+PASS: SPT 5.0.1 accepted
+PASS: untested versions excluded
+PASS: shipped JSONC parses; quiet console
+PASS: Boss Nerf protected: bosskilla
+PASS: Boss Nerf protected: followerbigpipe
+PASS: Boss Nerf protected: bosspovadyr
+PASS: Boss Nerf protected: followerpovadyrphantom
+PASS: Boss Nerf protected: tagillahelperagro
+PASS: ordinary bot eligible: assault
+PASS: ordinary bot eligible: pmcusec
+PASS: ordinary bot eligible: pmcbear
+PASS: ordinary bot eligible: pmcbot
+PASS: ordinary bot eligible: exusec
+PASS: original all-bot mode
+PASS: custom exclusion case-insensitive
+PASS: invalid configuration rejected
+PASS: per-limb mode
+PASS: original cap semantics
+PASS: never increases existing minimum
+PASS: all body variants
+PASS: shared input unchanged
+PASS: loot, AI and non-limb health unchanged
+ALL TESTS PASSED
+PASS: All 40 Boss Nerf 1.1.1 configured role IDs match the exclusion rule.

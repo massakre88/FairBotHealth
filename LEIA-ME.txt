@@ -1,0 +1,74 @@
+FAIR BOT HEALTH 1.0.3 — PORT SPT 5.0.1
+======================================
+Autor original: waldfee, licença MIT (incluída).
+Base: SPT-FairBotHealth-main.zip fornecido pelo utilizador, versão 1.0.2.
+Port adaptado para SPTushonka 5.0.1 (.NET 10), sem dependência de cliente.
+
+INSTALAÇÃO
+1. Fecha o jogo e o servidor.
+2. Remove uma versão antiga do Fair Bot Health, se existir (mesmo GUID).
+   Guarda o teu config.jsonc antigo antes, se o quiseres reutilizar.
+3. Copia a pasta FairBotHealth que está em SPT_Runtime/user/mods do ZIP
+   para a tua instalação, onde já existe user/mods.
+   Exemplo:
+   C:\Games\SPT\SPT_Runtime\user\mods\FairBotHealth\SPT-FairBotHealth.dll
+4. Inicia o servidor. Deve aparecer uma única mensagem de resumo:
+   [FairBotHealth] Applied to N bot templates; excluded M.
+   Avisos sobre dados inválidos são mantidos.
+5. Entra numa nova raid. Não é necessário instalar nada em BepInEx.
+
+O QUE O MOD FAZ
+O original limita cada parte do corpo dos bots à vida máxima da mesma parte
+do corpo do jogador (obtida das configurações globais do jogo), ajustada pelo
+multiplicador. Mantivemos exatamente a fórmula do original:
+  novo min = novo max = min(min atual do bot, máximo do jogador × multiplicador)
+Isto significa que nunca aumenta a vida existente e converte o intervalo
+min/max original numa vida fixa. Os bots com vida mais baixa continuam
+mais fracos. Não modifica precisão, dano, armadura, armas, loot, spawn,
+relações de hostilidade, energia, hidratação, temperatura ou vida global
+do jogador. Afeta os tipos de bots elegíveis, incluindo PMCs IA e Scavs.
+
+COMPATIBILIDADE COM BOSS NERF
+Por defeito ExcludeBossesAndFollowers = true. Ignora IDs começados por
+"boss" ou "follower", além de tagillahelperagro. Isto cobre os 40 IDs do
+Boss Nerf 1.1.1, incluindo bosspovadyr, followerpovadyr e
+followerpovadyrphantom da Season Backport.
+Assim, o Boss Nerf continua responsável por esses bosses/guardas.
+Se preferires aplicar o Fair Bot Health também a todos os bosses,
+muda ExcludeBossesAndFollowers para false. Nesse modo, os dois mods
+podem alterar a mesma vida; Fair Bot Health executa depois do Boss Nerf
+(1000999 vs 1000100) e pode reduzir ainda mais a vida dos bosses.
+Outros IDs podem ser excluídos em AdditionalExcludedBotTypes.
+
+CONFIGURAÇÃO
+user/mods/FairBotHealth/Config/config.jsonc
+Fecha o servidor antes de editar. Reinicia-o depois. Não requer recompilar.
+GlobalMultiplier:
+  1.0 = até 100% da vida base do jogador.
+  0.8 = até 80%.
+  1.2 = até 120% (nunca aumenta a vida atual dos bots).
+Para valores individuais, coloca GlobalMultiplier = null no JSONC e
+preenche BodyPartMultipliers com os sete multiplicadores (exemplo no ficheiro).
+Multiplicadores válidos: 0.1 a 10. Campos inválidos não aplicam alterações.
+Enabled = false desativa o mod; VerboseLogging = true ativa logs por tipo.
+A configuração por defeito não mostra uma linha por bot.
+
+TESTES E LIMITAÇÕES
+Compilado com pacotes SPTushonka.Common, DI e Server.Core 5.0.1.
+Compatibilidade de metadados validada com SemVer do próprio SPT.
+Testes automatizados incluídos: fórmula original, todas as variantes de
+corpo, isolamento das referências, exclusão de bosses/guardas, configuração,
+preservação de inventário, IA e outros valores de saúde.
+Build sem erros/avisos e testes passaram (VALIDACAO.txt).
+Não testado num servidor SPT completo nem dentro do jogo.
+Outros mods de saúde/geração de bots podem sobrepor alterações. Não verificado
+em 5.0.0, 5.0.2, 4.x ou futuras versões.
+
+DESINSTALAÇÃO
+Remove user/mods/FairBotHealth e reinicia o servidor. A alteração é realizada
+apenas na base de dados em memória; não modifica os perfis guardados diretamente.
+
+CÓDIGO FONTE
+Incluído em src e tests, com licença MIT do autor original. Com .NET SDK 10:
+dotnet build src/FairBotHealth/SPT-FairBotHealth.csproj -c Release --configfile NuGet.Config
+dotnet run --project tests/FairBotHealth.Tests -c Release -- SPT_Runtime/user/mods/FairBotHealth/Config/config.jsonc

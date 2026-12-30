@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>SPT-FairBotHealth</AssemblyName>
+    <RootNamespace>SPT_FairBotHealth</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.3</Version>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="5.0.1" />
+    <PackageReference Include="SPTushonka.DI" Version="5.0.1" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="5.0.1" />
+  </ItemGroup>
+</Project>
